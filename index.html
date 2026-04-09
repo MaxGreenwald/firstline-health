@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirstLine Health — Save Your City. Get Fitter.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0a0e1a;
+  --navy-mid: #111729;
+  --navy-light: #1a2340;
+  --red: #e63226;
+  --red-dark: #c42a20;
+  --red-glow: rgba(230, 50, 38, 0.3);
+  --gold: #d4a03c;
+  --white: #f0f0f0;
+  --gray: #8a8fa0;
+  --gray-light: #c0c4d0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== UTILITY ========== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ========== GRAIN OVERLAY ========== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ========== NAV ========== */
+nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+
+nav.scrolled {
+  background: rgba(10, 14, 26, 0.95);
+  backdrop-filter: blur(12px);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(230, 50, 38, 0.15);
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-icon {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.nav-logo-icon::before {
+  content: '';
+  position: absolute;
+  top: 2px; left: 8px;
+  width: 24px; height: 30px;
+  border: 3px solid var(--red);
+  border-radius: 4px 4px 12px 12px;
+}
+
+.nav-logo-icon::after {
+  content: '+';
+  position: absolute;
+  top: 10px; left: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--red);
+  font-family: 'Barlow', sans-serif;
+}
+
+.nav-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.nav-logo-text span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--gray-light);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--red) !important;
+  color: var(--white) !important;
+  padding: 10px 24px;
+  border-radius: 2px;
+  font-weight: 700 !important;
+  transition: background 0.3s, transform 0.2s !important;
+}
+
+.nav-cta:hover {
+  background: var(--red-dark) !important;
+  transform: translateY(-1px);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 32px;
+  height: 24px;
+  position: relative;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--white);
+  position: absolute;
+  left: 0;
+  transition: all 0.3s;
+}
+
+.mobile-menu-btn span:nth-child(1) { top: 0; }
+.mobile-menu-btn span:nth-child(2) { top: 11px; }
+.mobile-menu-btn span:nth-child(3) { top: 22px; }
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 200px;
+  background: linear-gradient(to top, var(--navy), transparent);
+  z-index: 3;
+}
+
+/* Hero background photo */
+.hero-image {
+  position: absolute;
+  top: 0; right: 0;
+  width: 65%;
+  height: 100%;
+  background-image: url('https://images.pexels.com/photos/6547873/pexels-photo-6547873.jpeg?auto=compress&cs=tinysrgb&w=1920');
+  background-size: cover;
+  background-position: center 20%;
+  z-index: 0;
+}
+
+/* Dark gradient overlay - fades photo into navy on the left */
+.hero-image::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--navy) 0%,
+    rgba(10, 14, 26, 0.92) 25%,
+    rgba(10, 14, 26, 0.6) 55%,
+    rgba(10, 14, 26, 0.35) 100%
+  );
+}
+
+/* Red tint overlay for brand treatment */
+.hero-image::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, transparent 40%, rgba(230, 50, 38, 0.12) 100%);
+  z-index: 1;
+}
+
+/* Bottom vignette on image */
+.hero-image-vignette {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, var(--navy), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Red glow accent */
+.hero-glow {
+  position: absolute;
+  top: -30%; right: 10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+  opacity: 0.3;
+  z-index: 1;
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+
+/* Diagonal stripes background */
+.hero-stripes {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0.025;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 40px,
+    var(--white) 40px,
+    var(--white) 41px
+  );
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 4;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(230, 50, 38, 0.12);
+  border: 1px solid rgba(230, 50, 38, 0.3);
+  padding: 8px 20px;
+  margin-bottom: 32px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--red);
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 0.2s;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8vw, 110px);
+  line-height: 0.92;
+  letter-spacing: -1px;
+  max-width: 900px;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 0.4s;
+}
+
+.hero h1 .highlight {
+  color: var(--red);
+  position: relative;
+  display: inline;
+}
+
+.hero-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 600;
+  color: var(--gray-light);
+  max-width: 640px;
+  margin-top: 28px;
+  line-height: 1.4;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 0.6s;
+}
+
+.hero-sub strong { color: var(--white); }
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 0.8s;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--red);
+  color: var(--white);
+  padding: 18px 36px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::after { left: 100%; }
+.btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--white);
+  padding: 18px 36px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border: 2px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.05);
+  transform: translateY(-2px);
+}
+
+.hero-stat-strip {
+  display: flex;
+  gap: 48px;
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 1s;
+}
+
+.hero-stat-strip .stat-mini {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-strip .stat-mini .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--red);
+  line-height: 1;
+}
+
+.hero-stat-strip .stat-mini .label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== STATS SECTION ========== */
+.stats {
+  padding: 120px 0;
+  position: relative;
+  background: var(--navy-mid);
+}
+
+.stats::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+}
+
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.stats-header {
+  max-width: 700px;
+  margin-bottom: 72px;
+}
+
+.stats-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.stat-card {
+  background: var(--navy);
+  padding: 48px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.stat-card:hover::before { transform: scaleX(1); }
+.stat-card:hover { background: var(--navy-light); }
+
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 1;
+  color: var(--red);
+  position: relative;
+}
+
+.stat-number .suffix {
+  font-size: 0.5em;
+  vertical-align: top;
+  margin-left: 2px;
+}
+
+.stat-context {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 16px;
+  line-height: 1.3;
+}
+
+.stat-detail {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* ========== SOLUTION ========== */
+.solution {
+  padding: 120px 0;
+  position: relative;
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.solution-content h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+.solution-content h2 .highlight { color: var(--red); }
+
+.solution-content p {
+  color: var(--gray-light);
+  font-size: 17px;
+  line-height: 1.7;
+  margin-top: 24px;
+}
+
+.solution-content p strong { color: var(--white); font-weight: 600; }
+
+.trial-callout {
+  margin-top: 40px;
+  background: rgba(230, 50, 38, 0.08);
+  border-left: 3px solid var(--red);
+  padding: 24px 28px;
+}
+
+.trial-callout .trial-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.trial-callout .trial-stat {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.trial-callout .trial-detail {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+.solution-visual {
+  position: relative;
+}
+
+.solution-emblem {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-ring {
+  width: 360px;
+  height: 360px;
+  border: 2px solid rgba(230, 50, 38, 0.2);
+  border-radius: 50%;
+  position: absolute;
+  animation: spin-slow 30s linear infinite;
+}
+
+.emblem-ring::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: 50%;
+  width: 8px; height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+}
+
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.emblem-ring-2 {
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(230, 50, 38, 0.1);
+  border-radius: 50%;
+  position: absolute;
+  animation: spin-slow 20s linear infinite reverse;
+}
+
+.emblem-center {
+  width: 200px;
+  height: 200px;
+  background: rgba(230, 50, 38, 0.06);
+  border: 2px solid rgba(230, 50, 38, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.emblem-center .shield-icon {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--red);
+  line-height: 1;
+}
+
+.emblem-center .shield-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+.solution-stats-row {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.sol-stat-box {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 20px 28px;
+  text-align: center;
+}
+
+.sol-stat-box .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: var(--red);
+}
+
+.sol-stat-box .lbl {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* ========== HOW IT WORKS ========== */
+.how-it-works {
+  padding: 120px 0;
+  background: var(--navy-mid);
+  position: relative;
+}
+
+.how-it-works::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+}
+
+.how-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 80px;
+}
+
+.how-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  position: relative;
+}
+
+.step {
+  background: var(--navy);
+  padding: 48px 32px;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.step:hover { background: var(--navy-light); }
+
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  color: rgba(230, 50, 38, 0.15);
+  line-height: 1;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.step-icon {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.step-icon::after {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--red);
+}
+
+.step:nth-child(1) .step-icon { border-radius: 50%; }
+.step:nth-child(1) .step-icon::after { content: '\2691'; font-size: 22px; }
+.step:nth-child(2) .step-icon { border-radius: 4px; }
+.step:nth-child(2) .step-icon::after { content: '\25B6'; font-size: 16px; }
+.step:nth-child(3) .step-icon { clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+.step:nth-child(3) .step-icon::after { content: '\2713'; font-size: 20px; }
+.step:nth-child(4) .step-icon { border-radius: 50% 50% 4px 4px; }
+.step:nth-child(4) .step-icon::after { content: '\2665'; font-size: 20px; }
+
+.step h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.step p {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ========== DEPARTMENTS ========== */
+.departments {
+  padding: 120px 0;
+  position: relative;
+}
+
+.dept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.dept-content h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+.dept-content > p {
+  color: var(--gray-light);
+  font-size: 17px;
+  line-height: 1.7;
+  margin-top: 24px;
+}
+
+.dept-features {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dept-feature {
+  background: var(--navy-mid);
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: background 0.3s;
+}
+
+.dept-feature:hover { background: var(--navy-light); }
+
+.dept-feature-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 800;
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+.dept-feature h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dept-feature p {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+.dept-cta-box {
+  background: var(--navy-mid);
+  border: 1px solid rgba(230, 50, 38, 0.2);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dept-cta-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--red), var(--gold));
+}
+
+.dept-cta-box h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.dept-cta-box p {
+  color: var(--gray-light);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+.dept-cta-box .btn-primary { margin-top: 28px; }
+
+.roi-callout {
+  margin-top: 32px;
+  padding: 20px 24px;
+  background: rgba(212, 160, 60, 0.06);
+  border-left: 3px solid var(--gold);
+}
+
+.roi-callout .roi-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.roi-callout .roi-text {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* ========== TESTIMONIALS ========== */
+.testimonials {
+  padding: 120px 0;
+  background: var(--navy-mid);
+  position: relative;
+}
+
+.testimonials::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+}
+
+.testimonial-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.testimonial-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.testimonial-card {
+  background: var(--navy);
+  padding: 48px;
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: '\201C';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  color: rgba(230, 50, 38, 0.1);
+  position: absolute;
+  top: 12px;
+  left: 32px;
+  line-height: 1;
+}
+
+blockquote {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--gray-light);
+  font-style: normal;
+  position: relative;
+  z-index: 1;
+}
+
+blockquote strong { color: var(--white); font-weight: 600; }
+
+.testimonial-author {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--navy-light);
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  color: var(--red);
+}
+
+.author-info .name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 16px;
+}
+
+.author-info .role {
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* ========== FAQ ========== */
+.faq {
+  padding: 120px 0;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.faq-left h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+.faq-left p {
+  color: var(--gray);
+  font-size: 16px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.faq-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.faq-item {
+  background: var(--navy-mid);
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.faq-item:hover { background: var(--navy-light); }
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq-question h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.faq-toggle {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--red);
+  flex-shrink: 0;
+  transition: transform 0.3s, background 0.3s;
+  font-weight: 700;
+}
+
+.faq-item.active .faq-toggle {
+  transform: rotate(45deg);
+  background: var(--red);
+  color: var(--white);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+}
+
+.faq-answer-inner {
+  padding: 0 28px 24px;
+  color: var(--gray-light);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ========== FINAL CTA ========== */
+.final-cta {
+  padding: 120px 0;
+  background: var(--navy-mid);
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+}
+
+.final-cta::after {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+  opacity: 0.2;
+}
+
+.final-cta .container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.final-cta h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 0.92;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.final-cta h2 .highlight { color: var(--red); }
+
+.final-cta > .container > p {
+  color: var(--gray-light);
+  font-size: 18px;
+  max-width: 560px;
+  margin: 24px auto 0;
+  line-height: 1.6;
+}
+
+.final-cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.final-cta-stat {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.final-cta-stat .fc-stat {
+  text-align: center;
+}
+
+.final-cta-stat .fc-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--red);
+}
+
+.final-cta-stat .fc-lbl {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  padding: 48px 0;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.footer-logo span { color: var(--red); }
+
+.footer-tagline {
+  font-size: 13px;
+  color: var(--gray);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  padding-left: 12px;
+}
+
+.footer-right {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+/* ========== SCROLL REVEAL ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .solution-grid { grid-template-columns: 1fr; gap: 60px; }
+  .dept-grid { grid-template-columns: 1fr; gap: 60px; }
+  .faq-grid { grid-template-columns: 1fr; gap: 40px; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+
+  .hero { padding: 100px 0 60px; }
+  .hero-image { width: 100%; opacity: 0.3; }
+  .hero-image::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 14, 26, 0.7) 0%,
+      rgba(10, 14, 26, 0.5) 50%,
+      var(--navy) 100%
+    );
+  }
+  .hero-stat-strip { flex-direction: column; gap: 20px; }
+  .hero-stat-strip .stat-mini { flex-direction: row; align-items: baseline; gap: 12px; }
+
+  .stats-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+
+  .stats, .solution, .how-it-works, .departments, .testimonials, .faq, .final-cta {
+    padding: 80px 0;
+  }
+
+  .testimonial-card { padding: 32px; }
+
+  .final-cta-stat { flex-direction: column; gap: 24px; }
+
+  footer .container { flex-direction: column; gap: 16px; text-align: center; }
+  .footer-tagline { border-left: none; padding-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .solution-stats-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <div class="nav-logo-text">FIRST<span>LINE</span> HEALTH</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">The Problem</a></li>
+      <li><a href="#solution">The Solution</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#departments">Departments</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#enroll" class="nav-cta">Enroll Now</a></li>
+    </ul>
+    <button class="mobile-menu-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-image">
+    <div class="hero-image-vignette"></div>
+  </div>
+  <div class="hero-glow"></div>
+  <div class="hero-stripes"></div>
+  <div class="container">
+    <div class="hero-badge">Now Enrolling First Responders</div>
+    <h1>The #1 Threat to First Responders <span class="highlight">Isn't What You Think</span></h1>
+    <p class="hero-sub">Cardiac events kill more firefighters than fires. More cops than criminals. There's now an <strong>FDA-approved way to cut that risk by 20%</strong>, and your insurance already covers it.</p>
+    <div class="hero-ctas">
+      <a href="#departments" class="btn-primary">Get Your Department Started <span>&rarr;</span></a>
+      <a href="#enroll" class="btn-secondary">I'm a First Responder</a>
+    </div>
+    <div class="hero-stat-strip">
+      <div class="stat-mini">
+        <span class="num">45%</span>
+        <span class="label">of firefighter LOD deaths are cardiac</span>
+      </div>
+      <div class="stat-mini">
+        <span class="num">20%</span>
+        <span class="label">reduction in cardiovascular events</span>
+      </div>
+      <div class="stat-mini">
+        <span class="num">$0</span>
+        <span class="label">out of pocket with most plans</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="problem">
+  <div class="container">
+    <div class="stats-header reveal">
+      <div class="section-label">The Problem</div>
+      <h2>Your Crew Is at Risk. The Data Doesn't Lie.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-number">45<span class="suffix">%</span></div>
+        <div class="stat-context">Of Firefighter Line-of-Duty Deaths</div>
+        <div class="stat-detail">Sudden cardiac events are the #1 killer of firefighters on duty. Not fire. Not structural collapse. Heart attacks.</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-number">45</div>
+        <div class="stat-context">Average Age of Cardiac Death</div>
+        <div class="stat-detail">Firefighters die from cardiac events 20 years earlier than the general male population average of 65.</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-number">80<span class="suffix">%</span></div>
+        <div class="stat-context">Overweight or Obese</div>
+        <div class="stat-detail">73-88% of first responders are overweight or obese. 68% underestimate their own BMI classification.</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-number">25<span class="suffix">x</span></div>
+        <div class="stat-context">More Likely: Heart Attack vs. Line of Fire</div>
+        <div class="stat-detail">Police officers are 25 times more likely to die of a heart attack than to be killed by a suspect.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="container">
+    <div class="solution-grid">
+      <div class="solution-content reveal">
+        <div class="section-label">The Solution</div>
+        <h2>This Isn't a Weight Loss Program. It's a <span class="highlight">Survival Program.</span></h2>
+        <p>GLP-1 medications are the first drugs ever FDA-approved to <strong>reduce cardiovascular death, heart attack, and stroke</strong> in adults with obesity. The science is settled. The SELECT trial, with 17,604 patients followed for over 3 years, proved it.</p>
+        <p>These medications work on the biological mechanisms that kill first responders: <strong>inflammation, arterial plaque, metabolic dysfunction.</strong> The cardiovascular benefits are largely independent of weight loss alone.</p>
+        <div class="trial-callout">
+          <div class="trial-name">SELECT Trial (NEJM, 2023)</div>
+          <div class="trial-stat">20% Reduction in Major Cardiovascular Events</div>
+          <div class="trial-detail">19% reduction in all-cause mortality. 18% reduction in heart failure events. n=17,604 patients.</div>
+        </div>
+      </div>
+      <div class="solution-visual reveal reveal-delay-2">
+        <div class="solution-emblem">
+          <div class="emblem-ring"></div>
+          <div class="emblem-ring-2"></div>
+          <div class="emblem-center">
+            <div class="shield-icon">FL+</div>
+            <div class="shield-text">Protecting Those<br>Who Protect Us</div>
+          </div>
+        </div>
+        <div class="solution-stats-row">
+          <div class="sol-stat-box">
+            <div class="num">20%</div>
+            <div class="lbl">Less CV Events</div>
+          </div>
+          <div class="sol-stat-box">
+            <div class="num">19%</div>
+            <div class="lbl">Less Mortality</div>
+          </div>
+          <div class="sol-stat-box">
+            <div class="num">FDA</div>
+            <div class="lbl">Approved 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how">
+  <div class="container">
+    <div class="how-header reveal">
+      <div class="section-label">How It Works</div>
+      <h2>Four Steps. We Handle the Hard Part.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <div class="step-icon"></div>
+        <h3>Your Department Signs Up</h3>
+        <p>Or enroll individually. We partner with your department or union to offer this as a benefit, or you can sign up on your own with your existing insurance.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <div class="step-icon"></div>
+        <h3>15-Min Video Consult</h3>
+        <p>A quick, confidential video visit with a licensed provider who understands first responder health. No waiting rooms. No judgment. Just a medical evaluation.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <div class="step-icon"></div>
+        <h3>We Handle Insurance</h3>
+        <p>60-80% of GLP-1 prescriptions require prior authorization. Our dedicated team fights for your approval so you don't have to navigate the paperwork.</p>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-num">04</div>
+        <div class="step-icon"></div>
+        <h3>Medication + Coaching</h3>
+        <p>Brand-name medication delivered through your pharmacy. Ongoing check-ins, coaching, and support built around shift work and the demands of the job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="departments" id="departments">
+  <div class="container">
+    <div class="dept-grid">
+      <div class="dept-content reveal">
+        <div class="section-label">For Departments & Unions</div>
+        <h2>Zero Cost to Your Department. Healthier Crews on Every Shift.</h2>
+        <p>Your members already have the insurance. They just need someone to handle the medical evaluation, prior authorization, and ongoing support. That's us.</p>
+        <div class="dept-features">
+          <div class="dept-feature">
+            <div class="dept-feature-icon"></div>
+            <div>
+              <h4>Zero Cost to the Department</h4>
+              <p>Members use their existing insurance coverage. No new budget line needed.</p>
+            </div>
+          </div>
+          <div class="dept-feature">
+            <div class="dept-feature-icon"></div>
+            <div>
+              <h4>Dedicated Prior Auth Team</h4>
+              <p>60-80% of prescriptions need prior authorization. We handle every submission and appeal.</p>
+            </div>
+          </div>
+          <div class="dept-feature">
+            <div class="dept-feature-icon"></div>
+            <div>
+              <h4>Quarterly Outcomes Reporting</h4>
+              <p>Track participation, health improvements, and fitness outcomes across your department.</p>
+            </div>
+          </div>
+          <div class="dept-feature">
+            <div class="dept-feature-icon"></div>
+            <div>
+              <h4>Built for Shift Workers</h4>
+              <p>24/7 scheduling, no office visits required, coaching that fits around 24s and rotating shifts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="dept-cta-box">
+          <h3>Request a 90-Day Pilot</h3>
+          <p>We'll run a free pilot with 20-30 members of your department. No cost, no risk. You'll see the health data, the participation rates, and the ROI before committing to anything.</p>
+          <a href="#" class="btn-primary">Request a Pilot <span>&rarr;</span></a>
+        </div>
+        <div class="roi-callout">
+          <div class="roi-num">5x</div>
+          <div class="roi-text">Obese firefighters cost 5x more in missed workdays. Healthy-weight firefighters average $5,076 in missed-day costs vs. $25,271 for obese firefighters.</div>
+        </div>
+        <div class="roi-callout" style="margin-top: 2px;">
+          <div class="roi-num">42%</div>
+          <div class="roi-text">Departments with wellness programs saw firefighters 42% less likely to be obese and 23% decrease in average injury claim costs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonial-header reveal">
+      <div class="section-label">From the Field</div>
+      <h2>Hear From Those Who Serve</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <blockquote>"I've been on the job 18 years. Lost two brothers to heart attacks, both under 50. When my doc said my numbers were heading the same direction, I knew I had to do something. <strong>Down 34 pounds, blood pressure normal for the first time in a decade.</strong> I'm not doing this for how I look. I'm doing it so my kids have a dad who comes home."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">MC</div>
+          <div class="author-info">
+            <div class="name">Captain Mike C.</div>
+            <div class="role">Engine Company, 18 years on the job</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <blockquote>"We enrolled 28 members in the pilot. <strong>Average weight loss of 22 pounds in 90 days.</strong> But what got my attention was the blood work: cholesterol, blood pressure, A1c, all trending in the right direction. We had three guys pass their fitness evaluations who'd been struggling. <strong>This is a force readiness issue.</strong>"</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">DR</div>
+          <div class="author-info">
+            <div class="name">Chief Dave R.</div>
+            <div class="role">Fire Department, 24 years on the job</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-left reveal">
+        <div class="section-label">FAQ</div>
+        <h2>Straight Answers. No Runaround.</h2>
+        <p>If your question isn't here, contact us. We'll give you a straight answer within 24 hours.</p>
+      </div>
+      <div class="faq-items reveal reveal-delay-1">
+        <div class="faq-item active">
+          <div class="faq-question">
+            <h3>Is This Covered by My Insurance?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Most first responder health plans cover GLP-1 medications for cardiovascular risk reduction and weight management. 69% of large employer plans now cover these medications. Our team verifies your specific coverage before you start and handles all prior authorization paperwork. If your plan doesn't cover it, we'll tell you upfront.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Is This Just Ozempic?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We prescribe FDA-approved, brand-name GLP-1 medications including Wegovy and Zepbound. These are the same medications proven in large clinical trials to reduce cardiovascular events. Your provider will determine which medication is right for you based on your health profile and insurance formulary. We do not use compounded or off-brand medications.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>What About Side Effects?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">The most common side effects are gastrointestinal: nausea, which typically decreases over the first few weeks as your body adjusts. Your provider starts you at a low dose and gradually increases it to minimize side effects. You'll have direct access to your care team throughout treatment. Serious side effects are rare but will be thoroughly discussed during your consultation.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Do I Need My Department to Sign Up?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">No. You can enroll individually using your own insurance. Department partnerships just make it easier: we coordinate with your union health plan, provide group rates on the membership, and offer on-site orientations. But any active first responder can sign up on their own.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Is This Confidential?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Completely. Your medical information is protected by HIPAA. Your department, union, and fellow crew members will never have access to your individual health data. Department reporting only includes aggregate, de-identified statistics. Your participation is your business.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="enroll">
+  <div class="container">
+    <h2>Save Your City. <span class="highlight">Get Fitter.</span></h2>
+    <p>Your crew needs you healthy. Your family needs you home. There's now a proven way to reduce the #1 killer of first responders, and your insurance covers it.</p>
+    <div class="final-cta-buttons">
+      <a href="#" class="btn-primary">Request a Department Pilot <span>&rarr;</span></a>
+      <a href="#" class="btn-secondary">Enroll as an Individual</a>
+    </div>
+    <div class="final-cta-stat">
+      <div class="fc-stat">
+        <div class="fc-num">4.6M</div>
+        <div class="fc-lbl">First Responders in the US</div>
+      </div>
+      <div class="fc-stat">
+        <div class="fc-num">3.4M+</div>
+        <div class="fc-lbl">Overweight or Obese</div>
+      </div>
+      <div class="fc-stat">
+        <div class="fc-num">0</div>
+        <div class="fc-lbl">Programs Built for Them</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-left">
+      <div class="footer-logo">FIRST<span>LINE</span> HEALTH</div>
+      <div class="footer-tagline">Save Your City. Get Fitter.</div>
+    </div>
+    <div class="footer-right">
+      FirstLine Health is a telehealth platform. All medical decisions are made by licensed providers.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll behavior
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasActive = item.classList.contains('active');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+    // Toggle clicked
+    if (!wasActive) item.classList.add('active');
+  });
+});
+
+// Animated stat counters
+const statNumbers = document.querySelectorAll('.stat-number');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const text = el.childNodes[0].textContent;
+      const target = parseInt(text);
+      if (isNaN(target)) return;
+
+      let current = 0;
+      const duration = 1500;
+      const step = target / (duration / 16);
+
+      const animate = () => {
+        current += step;
+        if (current >= target) {
+          el.childNodes[0].textContent = target;
+          return;
+        }
+        el.childNodes[0].textContent = Math.floor(current);
+        requestAnimationFrame(animate);
+      };
+
+      el.childNodes[0].textContent = '0';
+      requestAnimationFrame(animate);
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+statNumbers.forEach(el => statObserver.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
